@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AVIVER INTERNATIONAL CORPORATION - Corporate Sales</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="corporate-sales.html" class="logo-link">
+    <img src="aviverlogo.png" alt="Aviver Logo" class="logo-img">
+  </a>
+
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="liquor.html" class="dropdown-toggle">Liquor</a>
+        <ul class="dropdown-menu">
+          <li><a href="liquor.html#antidote">Antidote Gin</a></li>
+          <li><a href="liquor.html#icetropez">Ice Tropez</a></li>
+        </ul>
+      </li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="corporate-sales.html">Corporate Sales</a></li>
+    </ul> 
+  </nav>
+  
+  <a href="https://www.lazada.com.ph/shop/aviver-international/?path=index.htm" class="order-btn">Order in Lazada</a>
+</header>
+
+<main>
+  <h1>Corporate Sales Order Form</h1>
+  <p class="page-subtitle">Complete the form below to submit your corporate order</p>
+
+  <div class="form-container">
+    <div class="form-header">
+      <h2>Aviver Foods Order Form</h2>
+      <p>All fields marked with <span class="required">*</span> are required</p>
+    </div>
+
+    <form id="corporateForm" class="order-form" onsubmit="handleFormSubmit(event)">
+      
+      <!-- Personal Information Section -->
+      <fieldset class="form-section">
+        <legend><i class="fas fa-user"></i> Personal Information</legend>
+        
+        <div class="form-group">
+          <label for="firstname">First Name <span class="required">*</span></label>
+          <input type="text" id="firstname" name="firstname" required placeholder="Enter your first name">
+          <span class="form-error" id="firstname-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastname">Last Name <span class="required">*</span></label>
+          <input type="text" id="lastname" name="lastname" required placeholder="Enter your last name">
+          <span class="form-error" id="lastname-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email address">
+          <span class="form-error" id="email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+          <span class="form-error" id="phone-error"></span>
+        </div>
+      </fieldset>
+
+      <!-- Address Information Section -->
+      <fieldset class="form-section">
+        <legend><i class="fas fa-map-marker-alt"></i> Delivery Address</legend>
+
+        <div class="form-group">
+          <label for="address1">Address Line 1 <span class="required">*</span></label>
+          <input type="text" id="address1" name="address1" required placeholder="Street address">
+          <span class="form-error" id="address1-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="address2">Address Line 2</label>
+          <input type="text" id="address2" name="address2" placeholder="Apartment, suite, etc. (optional)">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City <span class="required">*</span></label>
+            <input type="text" id="city" name="city" required placeholder="City name">
+            <span class="form-error" id="city-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="state">State/Province <span class="required">*</span></label>
+            <input type="text" id="state" name="state" required placeholder="State or Province">
+            <span class="form-error" id="state-error"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="zip">Zip/Postal Code <span class="required">*</span></label>
+            <input type="text" id="zip" name="zip" required placeholder="Postal code">
+            <span class="form-error" id="zip-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country <span class="required">*</span></label>
+            <input type="text" id="country" name="country" required placeholder="Country name" value="Philippines">
+            <span class="form-error" id="country-error"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Order Details Section -->
+      <fieldset class="form-section">
+        <legend><i class="fas fa-shopping-cart"></i> Order Details</legend>
+
+        <div class="items-container" id="itemsContainer">
+          <div class="order-item" data-item="1">
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label for="item1">Item #1 <span class="required">*</span></label>
+                <select id="item1" name="item1" required onchange="updateItemPrice(1)">
+                  <option value="">-- Select Product --</option>
+                        <option value="Antidote Gin">Antidote 17 Botanical & Spices (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Citron de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Orange de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Style Méditerranéen (Rose) (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Mountain Master (Herbal) (40% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Original (6.5% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Exotic (6.5% ABV)</option>
+                        <option value="Ice Tropez Zero">Ice Tropez Zero (0% ABV)</option>
+                        <option value="Custom">Custom Product</option>
+                </select>
+                <span class="form-error" id="item1-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="qty1">Quantity <span class="required">*</span></label>
+                <input type="number" id="qty1" name="qty1" min="0" placeholder="0" onchange="calculateTotal()">
+                <span class="form-error" id="qty1-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Unit Price</label>
+                <span class="price-display" id="price1">₱0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-item" data-item="2">
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label for="item2">Item #2</label>
+                <select id="item2" name="item2" onchange="updateItemPrice(2)">
+                  <option value="">-- Select Product --</option>
+                        <option value="Antidote Gin">Antidote 17 Botanical & Spices (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Citron de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Orange de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Style Méditerranéen (Rose) (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Mountain Master (Herbal) (40% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Original (6.5% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Exotic (6.5% ABV)</option>
+                        <option value="Ice Tropez Zero">Ice Tropez Zero (0% ABV)</option>
+                        <option value="Custom">Custom Product</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="qty2">Quantity</label>
+                <input type="number" id="qty2" name="qty2" min="0" placeholder="0" onchange="calculateTotal()">
+              </div>
+
+              <div class="form-group">
+                <label>Unit Price</label>
+                <span class="price-display" id="price2">₱0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-item" data-item="3">
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label for="item3">Item #3</label>
+                <select id="item3" name="item3" onchange="updateItemPrice(3)">
+                  <option value="">-- Select Product --</option>
+                        <option value="Antidote Gin">Antidote 17 Botanical & Spices (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Citron de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Orange de Corse (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Style Méditerranéen (Rose) (40% ABV)</option>
+                        <option value="Antidote Gin">Antidote Mountain Master (Herbal) (40% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Original (6.5% ABV)</option>
+                        <option value="Ice Tropez">Ice Tropez Exotic (6.5% ABV)</option>
+                        <option value="Ice Tropez Zero">Ice Tropez Zero (0% ABV)</option>
+                        <option value="Custom">Custom Product</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="qty3">Quantity</label>
+                <input type="number" id="qty3" name="qty3" min="0" placeholder="0" onchange="calculateTotal()">
+              </div>
+
+              <div class="form-group">
+                <label>Unit Price</label>
+                <span class="price-display" id="price3">₱0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="addMoreItems()">
+          <i class="fas fa-plus"></i> Add More Items
+        </button>
+
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span class="summary-value">₱<span id="subtotal">0.00</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Vat (12%):</span>
+            <span class="summary-value">₱<span id="tax">0.00</span></span>
+          </div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span class="summary-value">₱<span id="total">0.00</span></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Delivery Information Section -->
+      <fieldset class="form-section">
+        <legend><i class="fas fa-truck"></i> Delivery & Additional Information</legend>
+
+        <div class="form-group">
+          <label for="delivery">Delivery Instructions</label>
+          <textarea id="delivery" name="delivery" rows="4" placeholder="Special delivery instructions, building codes, access information, etc."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Additional Comments or Special Requests</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Any other information you'd like to share with us..."></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms" class="checkbox-label">
+            I agree to the terms and conditions and understand that I will receive a confirmation email shortly
+          </label>
+          <span class="form-error" id="terms-error"></span>
+        </div>
+      </fieldset>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <i class="fas fa-check"></i> Submit Order
+        </button>
+        <button type="reset" class="btn-secondary" onclick="resetForm()">
+          <i class="fas fa-redo"></i> Clear Form
+        </button>
+      </div>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      <div class="success-content">
+        <i class="fas fa-check-circle"></i>
+        <h3>Order Submitted Successfully!</h3>
+        <p>Thank you for your order. A confirmation email has been sent to your email address.</p>
+        <p>Our team will review your order and contact you shortly with additional details.</p>
+        <button class="btn-primary" onclick="resetForm(); closeSuccessMessage()">Submit Another Order</button>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Aviver International Corporation | <a href="about.html">About Us</a> | Hannah Bracamonte</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
